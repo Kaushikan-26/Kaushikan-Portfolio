@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #00eeff;
+            --primary-dark: #00b7c7;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --light-text: #94a3b8;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .sub-title span {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .sub-title span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            bottom: -5px;
+            left: 0;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 238, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 238, 255, 0.15);
+            border-color: rgba(0, 238, 255, 0.3);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+        }
+
+        .project-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 238, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: var(--primary-color);
+            border: 2px solid rgba(0, 238, 255, 0.3);
+        }
+
+        .project-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .project-card h2::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+
+        .project-card p {
+            color: var(--light-text);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .read {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            width: fit-content;
+        }
+
+        .read::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .read:hover {
+            color: var(--dark-bg);
+        }
+
+        .read:hover::before {
+            width: 100%;
+        }
+
+        .read i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read:hover i {
+            transform: translateX(5px);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tech-tag {
+            background: rgba(0, 238, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 238, 255, 0.2);
+        }
+
+        /* Project count badge */
+        .project-count {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(0, 238, 255, 0.1);
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 1px solid rgba(0, 238, 255, 0.3);
+        }
+
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .services-list {
+                gap: 30px;
+            }
+
+            .project-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sub-title {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+
+            .services-list {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+                gap: 30px;
+            }
+
+            .project-card {
+                padding: 25px;
+            }
+
+            /* Mobile navbar */
+            .proj-menu-icon {
+                display: block !important;
+            }
+
+            .proj-navbar {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: #051129;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 80px 30px 30px;
+                gap: 15px;
+                transition: right 0.4s ease;
+                z-index: 999;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+            }
+
+            .proj-navbar.active {
+                right: 0;
+            }
+
+            .proj-navbar a {
+                display: block;
+                font-size: 18px;
+                margin-left: 0;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sub-title {
+                font-size: 1.9rem;
+            }
+
+            .project-card h2 {
+                font-size: 1.4rem;
+            }
+
+            .project-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+
+            body {
+                padding: 10px;
+            }
+        }
+
+
+
+        /* Animation for cards on load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .project-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        /* Shared header */
+        .proj-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 10%;
+            background: #051129;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .proj-logo {
+            font-size: 22px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .proj-navbar a {
+            font-size: 17px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 28px;
+            transition: color 0.3s;
+        }
+
+        .proj-navbar a:hover,
+        .proj-navbar a.active {
+            color: var(--primary-color);
+        }
+
+        .proj-menu-icon {
+            display: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .tagline {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: -20px;
+        }
+
+        /* Footer note */
+        .footer-note {
+            text-align: center;
+            margin-top: 60px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Centered layout for odd number of cards */
+        .centered-card {
+            grid-column: 1 / -1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="proj-header">
+        <a href="index.html" class="proj-logo">Portfolio</a>
+        <button class="proj-menu-icon" id="proj-menu-icon" aria-label="Toggle menu">&#9776;</button>
+        <nav class="proj-navbar" id="proj-navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html" class="active">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+    <div class="tagline">Showcasing My Development Projects</div>
+
+    <section>
+        <div class="container">
+            <h1 class="sub-title">My <span>Projects</span></h1>
+            <div class="services-list">
+                <div class="project-card">
+                    <div class="project-count">01</div>
+                    <div class="project-icon">
+                        <i class="bx bx-code"></i>
+                    </div>
+                    <h2>Project 1</h2>
+                    <h3>BLOCKCRED</h3>
+                    <p>BlockCred is a blockchain-based academic credential verification system that issues degrees as
+                        NFTs using smart contracts.
+                        It ensures tamper-proof, secure, and lifelong access to academic certificates for graduates.
+                        Employers can instantly verify credentials without intermediaries, reducing fraud, time, and
+                        cost.</p>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">Solidity</span>
+                        <span class="tech-tag">Ethereum</span>
+                    </div>
+
+                    <a href="#" class="read">
+                        Learn More
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-count">02</div>
+                    <div class="project-icon">
+                        <i class="bx bx-mobile-alt"></i>
+                    </div>
+                    <h2>Project 2</h2>
+                    <h3>CityOne</h3>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Commodi est vitae beatae iusto,
+                        debitis, tenetur excepturi suscipit inventore ex obcaecati, sint nesciunt? Doloremque ducimus
+                        hic dicta ut fuga perspiciatis nihil.</p>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">React</span>
+                    </div>
+
+                    <a href="#" class="read">
+                        Learn More
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-count">03</div>
+                    <div class="project-icon">
+                        <i class="bx bx-data"></i>
+                    </div>
+                    <h2>Project 3</h2>
+                    <h3>Medical Ragbot</h3>
+                    <p>Many online medical answers are unreferenced or hallucinated, causing mistrust and risk.
+                        Clinicians and patients need fast, explainable, and verifiable responses to clinical questions
+                        that cite authoritative sources and highlight uncertainty. Existing chatbots either lack
+                        up-to-date medical evidence or don’t show provenance — making them unsuitable for
+                        clinical/advisory use.</p>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+
+                    <a href="#" class="read">
+                        Learn More
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="project-card">
+                    <div class="project-count">04</div>
+                    <div class="project-icon">
+                        <i class="bx bx-mobile-alt"></i>
+                    </div>
+                    <h2>Project 4</h2>
+                    <h3>Multilingual Idiom detection</h3>
+                    <p>Multilingual Idiom Detector is an NLP-based system that detects idioms from user-input sentences
+                        across multiple languages.
+                        It uses a JSON-based idiom dataset and a fine-tuned GPT-2 model to identify idioms and provide
+                        their literal meaning, figurative meaning, examples, and language.
+                        The system is deployed as an interactive Flask web application with a user-friendly interface
+                        for real-time analysis.</p>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+
+                    <a href="#" class="read">
+                        Learn More
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="project-buttons">
+        <a href="index.html#contact" class="btn-outline">Contact Me</a>
+        <a href="https://drive.google.com/file/d/17Q8TaVkLR1sHuHtHFsJW2Tl92fMOV3mJ/view?usp=drive_link"
+            class="btn btn-outline">Resume</a>
+    </div>
+    <div class="last-text">
+        <p>Developed by R.Kaushikan &copy; 2025 </p>
+    </div>
+
+    <script>
+        // Hover effect on cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Hamburger menu toggle
+        const menuIcon = document.getElementById('proj-menu-icon');
+        const navbar = document.getElementById('proj-navbar');
+        menuIcon.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+        });
+        navbar.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navbar.classList.remove('active'));
+        });
+    </script>
+</body>
+
+</html>

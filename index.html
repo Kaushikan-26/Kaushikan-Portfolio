@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <title>Kaushikan Portfolio</title>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">Portfolio</a>
+        <i class="bx bx-menu" id="menu-icon"></i>
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <h1>Hello, It's Me</h1>
+            <h1>Kaushikan R</h1>
+            <h3>And I'm a <span class="text"></span></h3>
+            <p>I am a Computer Science and Engineering undergraduate with a strong interest in web and front-end
+                development. I am highly motivated to build responsive, user-friendly interfaces using modern web
+                technologies. I enjoy learning continuously and applying my skills to create practical and impactful
+                digital solutions.</p>
+
+            <div class="home-sci">
+                <a href="https://www.linkedin.com/in/kaushikan-r-59b4702a9" target="_blank"><i
+                        class="bx bxl-linkedin"></i></a>
+                <a href="#"><i class="bx bxl-whatsapp"></i></a>
+            </div>
+            <a href="about.html" class="btn-box">More About Me</a>
+        </div>
+
+        <div class="home-img">
+            <div class="profile-container">
+                <img src="port.png" alt="Kaushikan Profile">
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-text">
+            <h2>Contact <span>Me</span></h2>
+            <div class="contact-list">
+                <li><i class="bx bxs-send"></i> Gmail : kaushikan008@gmail.com</li>
+                <li><i class="bx bxs-phone"></i> Phone : +91 8939217618</li>
+            </div>
+            <div class="contact-icons">
+                <a href="https://www.linkedin.com/in/kaushikan-r-59b4702a9" target="_blank"><i
+                        class="bx bxl-linkedin"></i></a>
+                <a href="#"><i class="bx bxl-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <div class="last-text">
+        <p>Developed by R.Kaushikan &copy; 2025</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Hamburger menu toggle
+        const menuIcon = document.getElementById('menu-icon');
+        const navbar = document.getElementById('navbar');
+
+        menuIcon.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+            menuIcon.classList.toggle('bx-x');
+        });
+
+        // Close nav when a link is clicked
+        navbar.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('active');
+                menuIcon.classList.remove('bx-x');
+            });
+        });
+    </script>
+</body>
+
+</html>
